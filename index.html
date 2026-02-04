@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hope, Be My Valentine 💘</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#1a0f1e;
+      --accent:#ff4d6d;
+      --text:#f6f7fb;
+      --muted:#c7cbe0;
+      --shadow:0 18px 60px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background: linear-gradient(140deg,var(--bg1),var(--bg2));
+      padding:24px;
+      overflow:hidden;
+    }
+    .card{
+      width:min(720px,100%);
+      background:rgba(255,255,255,.06);
+      border-radius:22px;
+      padding:32px;
+      box-shadow:var(--shadow);
+      text-align:center;
+      position:relative;
+    }
+    h1{
+      font-size:clamp(28px,4vw,42px);
+      margin-bottom:12px;
+    }
+    p{
+      color:var(--muted);
+      line-height:1.6;
+    }
+    .heart{
+      font-size:90px;
+      animation:pulse 1.2s infinite;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.1)}
+    }
+    .buttons{
+      margin-top:26px;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    button{
+      border:none;
+      padding:14px 22px;
+      border-radius:14px;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .yes{background:#ff4d6d;color:#0b1020}
+    .maybe{background:rgba(255,255,255,.18);color:#fff}
+    .no{background:rgba(0,0,0,.4);color:#aaa;position:relative}
+    .message{
+      margin-top:22px;
+      display:none;
+      font-size:16px;
+    }
+    footer{
+      margin-top:26px;
+      font-size:14px;
+      color:#cfd3ff;
+    }
+    footer b{color:#fff}
+
+    .confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:10;
+    }
+    .piece{
+      position:absolute;
+      width:8px;
+      height:14px;
+      top:-20px;
+      animation:fall linear forwards;
+    }
+    @keyframes fall{
+      to{transform:translateY(110vh) rotate(540deg);}
+    }
+  </style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/26/audio_0c6f1d4d5e.mp3?filename=romantic-love-story-124364.mp3" type="audio/mpeg">
+</audio>
+
+<div class="confetti" id="confetti"></div>
+
+<div class="card">
+  <div class="heart">💖</div>
+
+  <h1>Hope, will you be my Valentine?</h1>
+
+  <p>
+    From the moment you became my wife, life felt warmer and more meaningful.
+    This Valentine’s Day, I just want us to slow down, laugh, eat good food,
+    and enjoy each other the way we always do.
+  </p>
+
+  <div class="buttons">
+    <button class="yes" onclick="yes()">Yes, Benson ❤️</button>
+    <button class="maybe" onclick="maybe()">Convince me 😌</button>
+    <button class="no" id="noBtn">No 🙃</button>
+  </div>
+
+  <div class="message" id="msg"></div>
+
+  <footer>
+    With all my love,<br>
+    <b>Benson</b> 💌
+  </footer>
+</div>
+
+<script>
+  const msg = document.getElementById("msg");
+  const noBtn = document.getElementById("noBtn");
+  const confetti = document.getElementById("confetti");
+
+  function yes(){
+    msg.style.display="block";
+    msg.innerHTML="🥰 You just made my heart smile. I can’t wait to celebrate us, Hope.";
+    popConfetti();
+  }
+
+  function maybe(){
+    msg.style.display="block";
+    msg.innerHTML="🌹 How about a beautiful bouquet of flowers and your favorite chocolates… just for you, Hope 😘";
+  }
+
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*70+"%";
+    noBtn.style.top=Math.random()*70+"%";
+  });
+
+  function popConfetti(){
+    confetti.innerHTML="";
+    const colors=["#ff4d6d","#ffb703","#cdb4db","#b9fbc0"];
+    for(let i=0;i<120;i++){
+      const p=document.createElement("div");
+      p.className="piece";
+      p.style.left=Math.random()*100+"%";
+      p.style.background=colors[Math.floor(Math.random()*colors.length)];
+      p.style.animationDuration=2+Math.random()*2+"s";
+      confetti.appendChild(p);
+    }
+    setTimeout(()=>confetti.innerHTML="",4000);
+  }
+</script>
+
+</body>
+</html>
